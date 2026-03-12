@@ -29,7 +29,7 @@ public class RandomIdProcessor implements BeanPostProcessor {
             randomIdMap.put(beanName, id);
             System.out.println("为Bean [" + beanName + "] 生成随机ID: " + id);
         }
-        return bean;
+        return   bean;
     }
 
     /**
