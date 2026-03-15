@@ -8,6 +8,7 @@ class Springmvc01HelloworldApplicationTests {
 
     @Test
     void contextLoads() {
+        System.out.println("测试成功了");
     }
 
 }
