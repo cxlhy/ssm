@@ -9,6 +9,8 @@ import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 import static java.time.chrono.JapaneseEra.values;
 
 @Slf4j
@@ -60,5 +62,12 @@ public class EmployeeDaoImpl implements EmployeeDao {
         String sql = "delete from employee where id=?";
         int update = jdbcTemplate.update(sql,id);
 
+    }
+
+    @Override
+    public List<Employee> getList() {
+        String sql = "select * from employee";
+        List<Employee> employeeList = jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Employee.class));
+        return employeeList;
     }
 }

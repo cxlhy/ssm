@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.util.List;
+
 
 @Service//要求controller只能调service
 public class EmployeeServiceImpl implements EmployeeService {
@@ -49,6 +51,9 @@ public class EmployeeServiceImpl implements EmployeeService {
         if(employee.getAge() != null){
             empById.setAge(employee.getAge());
         }
+        if(employee.getSalary() != null){
+            empById.setSalary(employee.getSalary());
+        }
 
 
         employeeDao.updateEmp(empById);
@@ -57,5 +62,10 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public void deleteEmpById(Long id) {
         employeeDao.deleteEmpById(id);
+    }
+
+    @Override
+    public List<Employee> getList() {
+        return employeeDao.getList();
     }
 }
